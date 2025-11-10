@@ -1,0 +1,22 @@
+# Node modules
+node_modules/
+
+# Logs
+logs/
+*.log
+
+# Environment files
+.env
+.env.*
+
+# OS / editor files
+.DS_Store
+Thumbs.db
+
+# Docker artifacts
+docker-data/
+tmp/
+
+# Build or dist folders (if generated)
+dist/
+build/

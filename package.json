@@ -1,0 +1,18 @@
+{
+  "name": "etl-mongo-pg",
+  "version": "1.0.0",
+  "type": "module",
+  "description": "Minimal Node.js ETL connecting MongoDB and PostgreSQL in Docker",
+  "scripts": {
+    "etl": "node src/orchestrator.js",
+    "up": "docker-compose up -d",
+    "down": "docker-compose down",
+    "status": "docker ps"
+  },
+  "dependencies": {
+    "dotenv": "^16.4.5",
+    "mongodb": "^6.9.0",
+    "pg": "^8.13.0",
+    "pg-copy-streams": "^6.0.6"
+  }
+}

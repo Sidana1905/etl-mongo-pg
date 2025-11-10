@@ -1,0 +1,38 @@
+services:
+  mongo:
+    image: mongo:7
+    container_name: etl_mongo
+    ports:
+      - "27017:27017"
+    volumes:
+      - mongo_data:/data/db
+
+  postgres:
+    image: postgres:16
+    container_name: etl_postgres
+    environment:
+      POSTGRES_PASSWORD: ${PGPASSWORD:-postgres}
+      POSTGRES_DB: warehouse
+    ports:
+      - "5432:5432"
+    volumes:
+      - pg_data:/var/lib/postgresql/data
+
+  # Cron-driven ETL container
+  scheduler:
+    build:
+      context: .
+      dockerfile: scheduler.Dockerfile
+    container_name: etl_scheduler
+    env_file:
+      - .env                  # reuse your env vars
+    depends_on:
+      - mongo
+      - postgres
+    volumes:
+      - ./logs:/app/logs      # host logs folder to see nightly output
+    restart: unless-stopped   # auto-restart if it crashes
+
+volumes:
+  mongo_data:
+  pg_data:
